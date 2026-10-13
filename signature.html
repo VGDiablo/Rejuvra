@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejuvra Signature — Hotel-Grade Flagship Mattress</title>
+<meta name="description" content="Rejuvra Signature: our flagship 5-layer hybrid — pocket springs, natural latex, cool-gel memory foam and plush top. Hotel-grade luxury. Choose size, thickness, dimensions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-product="signature">
+
+<div class="topbar">✦ Launch Offer — Up to <b>45% OFF</b> + No-Cost EMI · Free delivery across India · 100-Night Trial ✦</div>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="47" stroke="#c9a24b" stroke-width="3"/><path d="M16 64 C30 58 40 56 52 52 C60 49 66 44 70 38 C72 35 75 34 78 36 C81 38 81 42 78 45 C72 53 64 58 54 61 C42 65 30 67 18 68 C16.5 68 15.5 65 16 64 Z" fill="#c9a24b"/><circle cx="76" cy="33" r="6.5" fill="#c9a24b"/></svg><span class="name">REJUVRA</span></a>
+    <nav class="nav-links">
+      <a href="index.html#mattresses">Mattresses</a><a href="index.html#pillows">Pillows</a><a href="index.html#protector">Protector</a><a href="index.html#compare">Compare</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions"><a class="btn btn-ghost" href="index.html#mattresses">Shop</a><a class="btn btn-gold" href="#buy">Buy Now</a><button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+
+<div class="container breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="index.html#mattresses">Mattresses</a> &nbsp;/&nbsp; Rejuvra Signature</div>
+
+<section style="padding-top:0">
+  <div class="container pdp" id="buy">
+    <div class="pdp-visual" style="padding:14px">
+      <div class="gallery" id="gallery">
+        <div class="hero">
+          <img id="heroImg" src="signature%201.png" alt="Rejuvra Signature mattress — hero view" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23faf6ef%22/><text x=%22200%22 y=%22190%22 font-family=%22serif%22 font-size=%2222%22 fill=%22%237a5e1f%22 text-anchor=%22middle%22>Add signature%201.png</text><text x=%22200%22 y=%22220%22 font-family=%22sans-serif%22 font-size=%2213%22 fill=%22%236b7280%22 text-anchor=%22middle%22>to the outputs folder</text></svg>')">
+          <span class="caption">SIGNATURE FLAGSHIP</span>
+        </div>
+        <div class="thumbs" id="thumbs">
+          <button class="thumb active" data-src="signature%201.png" aria-label="View 1"><img src="signature%201.png" alt="View 1" onerror="this.style.display='none';this.parentNode.textContent='1'"></button>
+          <button class="thumb" data-src="signature%202.png" aria-label="View 2"><img src="signature%202.png" alt="View 2" onerror="this.style.display='none';this.parentNode.textContent='2'"></button>
+          <button class="thumb" data-src="signature%203.png" aria-label="View 3"><img src="signature%203.png" alt="View 3" onerror="this.style.display='none';this.parentNode.textContent='3'"></button>
+          <div class="thumb add">+ more views soon</div>
+        </div>
+      </div>
+    </div>
+    <div class="lightbox" id="lightbox"><button class="close" aria-label="Close">&times;</button><img id="lightboxImg" src="" alt=""></div>
+    <script>
+      (function(){
+        var hero = document.getElementById('heroImg');
+        document.querySelectorAll('#thumbs .thumb[data-src]').forEach(function(t){
+          t.addEventListener('click', function(){
+            document.querySelectorAll('#thumbs .thumb').forEach(function(o){o.classList.remove('active');});
+            t.classList.add('active'); hero.src = t.dataset.src;
+          });
+        });
+        var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+        hero.addEventListener('click', function(){ lbImg.src = hero.src; lb.classList.add('open'); });
+        lb.addEventListener('click', function(e){ if (e.target===lb || e.target.classList.contains('close')) lb.classList.remove('open'); });
+      })();
+    </script>
+
+    <div>
+      <span class="firm">Luxury Firm · 5-Layer Hybrid Flagship</span>
+      <h1>Rejuvra Signature</h1>
+      <div class="stars">★★★★★ <span>4.9 · 540 reviews</span></div>
+      <p class="summary">Our flagship. Six layers of premium pocket springs, natural latex, cool-gel memory foam and plush top. Hotel-grade luxury, engineered for the most discerning sleeper.</p>
+
+      <div class="price-row">
+        <span class="price-now" data-price-now>₹34,999</span>
+        <span class="price-was" data-price-was>₹59,999</span>
+        <span class="price-off" data-price-off>42% OFF</span>
+      </div>
+
+      <div id="configurator"></div>
+      <script id="product-config" type="application/json">
+      {
+        "name": "Rejuvra Signature",
+        "base": { "now": 34999, "was": 59999 },
+        "baseArea": 2592,
+        "sizes": [
+          { "name": "Single", "hint": "from 72×36", "presets": [
+            { "w": 72, "l": 36, "label": "standard" },
+            { "w": 75, "l": 36, "label": "long" },
+            { "w": 75, "l": 30, "label": "narrow" }
+          ]},
+          { "name": "Double", "hint": "from 72×48", "presets": [
+            { "w": 72, "l": 48, "label": "standard" },
+            { "w": 75, "l": 48, "label": "long" },
+            { "w": 75, "l": 54, "label": "queen" }
+          ]},
+          { "name": "King", "hint": "from 72×72", "presets": [
+            { "w": 72, "l": 72, "label": "standard" },
+            { "w": 75, "l": 72, "label": "long" },
+            { "w": 78, "l": 72, "label": "extra wide" }
+          ]}
+        ],
+        "thicknesses": [8, 10, 12]
+      }
+      </script>
+
+      <div class="pdp-cta">
+        <button class="btn btn-gold" data-cart>Add to Cart</button>
+        <a class="btn btn-dark" href="#" data-cart data-checkout>Buy Now</a>
+      </div>
+
+      <div class="feature-list">
+        <div class="fl"><div class="n">1</div><div><b>Premium Plush-Top Cover</b><p>Hand-finished quilted cover with a layer of pillow-soft foam for immediate comfort.</p></div></div>
+        <div class="fl"><div class="n">2</div><div><b>Natural Latex</b><p>Breathable, responsive and naturally hypoallergenic.</p></div></div>
+        <div class="fl"><div class="n">3</div><div><b>Cool Gel Memory Foam</b><p>Dissipates body heat so you sleep cool and undisturbed.</p></div></div>
+        <div class="fl"><div class="n">4</div><div><b>Dual Comfort Foam</b><p>Two densities engineered to transition softness smoothly into firm support.</p></div></div>
+        <div class="fl"><div class="n">5</div><div><b>Pocket Springs</b><p>Individually-wrapped coils flex independently for targeted support and zero partner disturbance.</p></div></div>
+        <div class="fl"><div class="n">6</div><div><b>Base Foam</b><p>High-density foundation that anchors the springs and extends mattress life.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-cream" style="padding-top:40px">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:28px"><span class="kicker">The Details</span><h2>Specifications</h2></div>
+    <table class="spec-table" style="max-width:760px;margin:0 auto">
+      <tr><td>Type</td><td>5-layer hybrid flagship (pocket spring + latex + foam)</td></tr>
+      <tr><td>Firmness</td><td>Luxury firm (7 / 10)</td></tr>
+      <tr><td>Thickness options</td><td>8", 10", 12"</td></tr>
+      <tr><td>Best for</td><td>Couples, best-in-class comfort, support-first luxury</td></tr>
+      <tr><td>Cover</td><td>Premium plush-top knitted quilt, removable</td></tr>
+      <tr><td>Trial</td><td>100 nights risk-free (standard sizes)</td></tr>
+      <tr><td>Warranty</td><td>10 years</td></tr>
+      <tr><td>Sizes</td><td>Single, Double, King + custom (up to 84" × 84")</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head"><span class="kicker">Reviews</span><h2>What sleepers say</h2></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>"Feels like the mattresses at the Taj. Worth every rupee — ten years of hotel-grade sleep ahead."</p><div class="who"><div class="av">AK</div><div><b>Aditya K.</b><span>Delhi · Verified Buyer</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Edge support is outstanding, zero sinking. Partner disturbance is a non-issue."</p><div class="who"><div class="av">RP</div><div><b>Riya P.</b><span>Bengaluru · Verified Buyer</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Took the 12" King — looks and feels like a luxury hotel room every single night."</p><div class="who"><div class="av">VM</div><div><b>Varun M.</b><span>Mumbai · Verified Buyer</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-head"><span class="kicker">FAQ</span><h2>Signature questions</h2></div>
+    <div class="faq">
+      <div class="faq-item open"><button class="faq-q">What makes Signature different from Luxe Hybrid?<span class="ico">+</span></button><div class="faq-a"><p>Signature adds a dual comfort foam layer and a premium plush top over the same latex + pocket spring base — a richer, more luxurious feel.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is Signature too firm?<span class="ico">+</span></button><div class="faq-a"><p>No — the plush top and latex add real cushioning. "Luxury firm" means supportive first, cradling second.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Custom size for a non-standard bed?<span class="ico">+</span></button><div class="faq-a"><p>Yes. Pick <b>Custom size</b> in step 3 and enter W × L. Flagship custom orders ship in 10–14 days.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><svg class="logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="47" stroke="#c9a24b" stroke-width="3"/><path d="M16 64 C30 58 40 56 52 52 C60 49 66 44 70 38 C72 35 75 34 78 36 C81 38 81 42 78 45 C72 53 64 58 54 61 C42 65 30 67 18 68 C16.5 68 15.5 65 16 64 Z" fill="#c9a24b"/><circle cx="76" cy="33" r="6.5" fill="#c9a24b"/></svg><span class="name" style="color:#fff">REJUVRA</span></div>
+        <p class="tagline">Luxury mattresses, pillows and protection — engineered in India.</p>
+        <div class="foot-social"><a href="#">in</a><a href="#">f</a><a href="#">x</a></div>
+      </div>
+      <div><h4>Mattresses</h4><ul><li><a href="ortho-cloud.html">Ortho Cloud</a></li><li><a href="ortho-cloud-premium.html">Ortho Cloud Premium</a></li><li><a href="luxe-ortho.html">Luxe Ortho</a></li><li><a href="luxe-hybrid.html">Luxe Hybrid</a></li><li><a href="signature.html">Signature</a></li></ul></div>
+      <div><h4>Pillows &amp; More</h4><ul><li><a href="pillow-ortho-cloud-premium.html">Pillow Premium</a></li><li><a href="pillow-ortho-signature.html">Pillow Signature</a></li><li><a href="mattress-protector.html">Mattress Protector</a></li><li><a href="index.html#compare">Compare</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About Rejuvra</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Rejuvra. All rights reserved.</span><span>Made in India 🇮🇳 · Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script src="apply-content.js"></script>
+<script src="configurator.js"></script>
+<script src="script.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejuvra — Content Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0f1a2e;--gold:#c9a24b;--line:#e7e1d6;--ink:#1d2433;--grey:#6b7280;--cream:#f5efe3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#faf6ef;color:var(--ink);line-height:1.5}
+  .bar{background:var(--navy);color:#fff;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .bar h1{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:2px;font-weight:700}
+  .bar .gold{color:var(--gold)}
+  .wrap{max-width:980px;margin:0 auto;padding:26px 22px 100px}
+  .intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:22px;font-size:14.5px;color:var(--grey)}
+  .intro b{color:var(--navy)}
+  .btn{border:none;cursor:pointer;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn-gold{background:linear-gradient(135deg,#c9a24b,#e3c777);color:#1a1407}
+  .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid #2a3956}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy);margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+  .card h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy);margin-bottom:2px}
+  .card .firm{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px;display:block}
+  label{font-size:12.5px;font-weight:600;color:var(--navy);display:block;margin-bottom:5px}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink)}
+  textarea{min-height:60px;resize:vertical}
+  .field{margin-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .variants .vz{border:1px solid var(--line);border-radius:12px;padding:12px;background:#faf6ef}
+  .variants .vz h4{font-size:13px;color:var(--navy);margin-bottom:10px}
+  .variants .vz label{font-size:11px;color:var(--grey)}
+  .variants .vz input{margin-bottom:8px;padding:8px}
+  .hint{font-size:12.5px;color:var(--grey);margin-top:-4px;margin-bottom:12px}
+  .actions{position:sticky;bottom:0;background:rgba(250,246,239,.96);backdrop-filter:blur(8px);padding:16px 0;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+  .saved{color:#1f9d6b;font-weight:600;font-size:14px;opacity:0;transition:.3s}
+  .saved.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>REJUVRA <span class="gold">· Content Editor</span></h1>
+  <div style="display:flex;gap:10px">
+    <a class="btn btn-ghost" href="index.html" target="_blank">View site ↗</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    Edit your store here, no code. Change the <b>offer banner</b>, product <b>names</b>, and <b>prices</b> — mattress base prices (per Single 72×36 at 6", used by the configurator) or per-variant prices for pillows and the protector. Click <b>Save changes</b>, then refresh the site. Use <b>Export</b> for a backup or <b>Reset</b> to restore originals.
+  </div>
+
+  <div class="card">
+    <h2>Offer banner</h2>
+    <span class="firm">Shown at the top of every page</span>
+    <div class="field">
+      <label>Banner text (basic HTML like &lt;b&gt; allowed)</label>
+      <textarea id="offer"></textarea>
+    </div>
+  </div>
+
+  <h2 class="section-title">Mattresses</h2>
+  <p class="hint">Base price = Single (72×36") at the lowest thickness. The configurator scales up/down from this for other sizes, thicknesses and custom dimensions.</p>
+  <div id="mattressHost"></div>
+
+  <h2 class="section-title">Pillows</h2>
+  <div id="pillowHost"></div>
+
+  <h2 class="section-title">Mattress Protector</h2>
+  <div id="protectorHost"></div>
+
+  <div class="actions">
+    <button class="btn btn-gold" id="save">Save changes</button>
+    <button class="btn btn-light" id="export">Export backup</button>
+    <button class="btn btn-light" id="reset">Reset to original</button>
+    <span class="saved" id="saved">✓ Saved — refresh the site to see changes</span>
+  </div>
+</div>
+
+<script>
+var KEY = 'rejuvra_content_v1';
+
+var MATTRESSES = [
+  { id:'ortho-cloud',          name:'Rejuvra Ortho Cloud',          firm:'Medium-Firm · Cool-Gel Memory Foam',  base:{ now:12999, was:22999 } },
+  { id:'ortho-cloud-premium',  name:'Rejuvra Ortho Cloud Premium',  firm:'Plush-Medium · Dual Memory Foam',      base:{ now:16999, was:28999 } },
+  { id:'luxe-ortho',           name:'Rejuvra Luxe Ortho',           firm:'Firm · HD Orthopedic',                 base:{ now:21999, was:36999 } },
+  { id:'luxe-hybrid',          name:'Rejuvra Luxe Hybrid',          firm:'Adaptive Medium · Latex + Pocket',     base:{ now:26999, was:44999 } },
+  { id:'signature',            name:'Rejuvra Signature',            firm:'Luxury Firm · 5-Layer Flagship',       base:{ now:34999, was:59999 } }
+];
+
+var PILLOW_VARIANTS = ['Standard','Standard 2-pack','King','King 2-pack'];
+var PILLOWS = [
+  { id:'pillow-ortho-cloud-premium', name:'Rejuvra Ortho Cloud Pillow Premium', firm:'Memory Foam · Cool Gel',
+    variants:{ 'Standard':{now:1999,was:2999}, 'Standard 2-pack':{now:3499,was:4999}, 'King':{now:2499,was:3799}, 'King 2-pack':{now:4299,was:6499} } },
+  { id:'pillow-ortho-signature', name:'Rejuvra Ortho Pillow Signature', firm:'Adjustable Shredded Memory Foam',
+    variants:{ 'Standard':{now:2799,was:3999}, 'Standard 2-pack':{now:4799,was:6999}, 'King':{now:3299,was:4799}, 'King 2-pack':{now:5699,was:8299} } }
+];
+
+var PROTECTOR_VARIANTS = ['Single','Double','King'];
+var PROTECTOR = { id:'mattress-protector', name:'Rejuvra Mattress Protector', firm:'Tencel Top · Waterproof',
+  variants:{ 'Single':{now:1499,was:2499}, 'Double':{now:1999,was:2999}, 'King':{now:2499,was:3499} } };
+
+var DEFAULTS = {
+  offer: '✦ Launch Offer — Up to <b>45% OFF</b> + No-Cost EMI · Free delivery across India · 100-Night Trial ✦',
+  products: {}
+};
+MATTRESSES.forEach(function(m){ DEFAULTS.products[m.id] = { name:m.name, base:{ now:m.base.now, was:m.base.was } }; });
+PILLOWS.forEach(function(p){ DEFAULTS.products[p.id] = { name:p.name, variants: JSON.parse(JSON.stringify(p.variants)) }; });
+DEFAULTS.products[PROTECTOR.id] = { name:PROTECTOR.name, variants: JSON.parse(JSON.stringify(PROTECTOR.variants)) };
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+var state;
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e){ state = null; }
+if (!state) state = clone(DEFAULTS);
+state.products = state.products || {};
+
+// Ensure shape for all expected keys
+Object.keys(DEFAULTS.products).forEach(function(id){
+  if (!state.products[id]) state.products[id] = clone(DEFAULTS.products[id]);
+  var dp = DEFAULTS.products[id];
+  state.products[id].name = state.products[id].name || dp.name;
+  if (dp.base) { state.products[id].base = state.products[id].base || clone(dp.base); }
+  if (dp.variants) {
+    state.products[id].variants = state.products[id].variants || {};
+    Object.keys(dp.variants).forEach(function(k){
+      state.products[id].variants[k] = state.products[id].variants[k] || clone(dp.variants[k]);
+    });
+  }
+});
+
+function buildMattressCard(m){
+  var p = state.products[m.id];
+  var el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML =
+      '<h2>'+m.name+'</h2><span class="firm">'+m.firm+'</span>'
+    + '<div class="field"><label>Display name</label><input data-pid="'+m.id+'" data-name value="'+(p.name||'')+'"></div>'
+    + '<div class="row">'
+    +   '<div class="field"><label>Base sale price ₹ (Single 72×36, 6")</label><input type="number" data-pid="'+m.id+'" data-base="now" value="'+(p.base.now||'')+'"></div>'
+    +   '<div class="field"><label>Base MRP ₹</label><input type="number" data-pid="'+m.id+'" data-base="was" value="'+(p.base.was||'')+'"></div>'
+    + '</div>';
+  return el;
+}
+
+function buildVariantCard(def, variantKeys){
+  var p = state.products[def.id];
+  var vhtml = variantKeys.map(function(k){
+    var v = (p.variants && p.variants[k]) || {now:'',was:''};
+    return '<div class="vz"><h4>'+k+'</h4>'
+      + '<label>Sale ₹</label><input type="number" data-pid="'+def.id+'" data-vk="'+k+'" data-k="now" value="'+(v.now||'')+'">'
+      + '<label>MRP ₹</label><input type="number" data-pid="'+def.id+'" data-vk="'+k+'" data-k="was" value="'+(v.was||'')+'">'
+      + '</div>';
+  }).join('');
+  var el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML =
+      '<h2>'+def.name+'</h2><span class="firm">'+def.firm+'</span>'
+    + '<div class="field"><label>Display name</label><input data-pid="'+def.id+'" data-name value="'+(p.name||'')+'"></div>'
+    + '<div class="variants">'+vhtml+'</div>';
+  return el;
+}
+
+function render(){
+  document.getElementById('offer').value = state.offer || DEFAULTS.offer;
+  var mh = document.getElementById('mattressHost'); mh.innerHTML = '';
+  MATTRESSES.forEach(function(m){ mh.appendChild(buildMattressCard(m)); });
+  var ph = document.getElementById('pillowHost'); ph.innerHTML = '';
+  PILLOWS.forEach(function(p){ ph.appendChild(buildVariantCard(p, PILLOW_VARIANTS)); });
+  var rh = document.getElementById('protectorHost'); rh.innerHTML = '';
+  rh.appendChild(buildVariantCard(PROTECTOR, PROTECTOR_VARIANTS));
+}
+
+function collect(){
+  state.offer = document.getElementById('offer').value;
+  document.querySelectorAll('input[data-name]').forEach(function(inp){ state.products[inp.dataset.pid].name = inp.value; });
+  document.querySelectorAll('input[data-base]').forEach(function(inp){
+    var p = state.products[inp.dataset.pid]; p.base = p.base || {}; p.base[inp.dataset.base] = inp.value ? parseInt(inp.value,10) : 0;
+  });
+  document.querySelectorAll('input[data-vk]').forEach(function(inp){
+    var p = state.products[inp.dataset.pid]; p.variants = p.variants || {};
+    p.variants[inp.dataset.vk] = p.variants[inp.dataset.vk] || {};
+    p.variants[inp.dataset.vk][inp.dataset.k] = inp.value ? parseInt(inp.value,10) : 0;
+  });
+}
+
+document.getElementById('save').addEventListener('click', function(){
+  collect(); localStorage.setItem(KEY, JSON.stringify(state));
+  var s = document.getElementById('saved'); s.classList.add('show'); setTimeout(function(){ s.classList.remove('show'); }, 2600);
+});
+document.getElementById('export').addEventListener('click', function(){
+  collect(); var blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rejuvra-content.json'; a.click();
+});
+document.getElementById('reset').addEventListener('click', function(){
+  if (!confirm('Reset all content and prices to the originals?')) return;
+  localStorage.removeItem(KEY); state = clone(DEFAULTS); render();
+});
+
+render();
+</script>
+</body>
+</html>
